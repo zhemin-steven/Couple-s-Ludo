@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>情侣飞行棋</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="toolbar">
+        <div class="title">情侣飞行棋</div>
+        <div class="controls">
+          <button id="rollBtn">🎲 掷骰子</button>
+          <div id="dice" class="dice">—</div>
+          <label for="taskMode">任务模式</label>
+          <select id="taskMode">
+            <option value="off">关闭</option>
+            <option value="mild" selected>轻度</option>
+            <option value="spicy">辣味</option>
+          </select>
+          <label for="gridSize">格子数</label>
+          <input id="gridSize" type="number" min="7" max="11" value="11" style="width:64px" />
+          <label for="taskCount">任务数</label>
+          <input id="taskCount" type="number" min="0" max="64" value="12" style="width:64px" />
+          <label for="taskSpacing">最小间距</label>
+          <input id="taskSpacing" type="number" min="1" max="12" value="2" style="width:64px" />
+          <button id="resetBtn" class="secondary">重开</button>
+        </div>
+      </header>
+
+      <main class="board-wrap">
+        <canvas id="board" width="720" height="720"></canvas>
+        <div id="hud" class="hud">
+          <div id="turn" class="turn"></div>
+          <div id="hint" class="hint"></div>
+        </div>
+      </main>
+
+      <div id="taskOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="task-card">
+          <div class="task-title">情侣任务</div>
+          <div id="taskText" class="task-text"></div>
+          <div class="task-actions">
+            <button id="taskDone">完成（奖励）</button>
+            <button id="taskFail" class="secondary">失败（惩罚）</button>
+          </div>
+          <div class="task-tip">请在双方自愿且安全前提下进行</div>
+        </div>
+      </div>
+
+      <div id="victoryOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="task-card">
+          <div class="task-title">本局胜利！选择一项情侣奖励</div>
+          <div id="victoryList" class="task-text"></div>
+          <div class="task-actions">
+            <button id="victoryOption1">选择①并重开</button>
+            <button id="victoryOption2">选择②并重开</button>
+            <button id="victoryOption3">选择③并重开</button>
+          </div>
+          <div class="task-tip">恭喜！奖励请在双方自愿且安全前提下进行</div>
+        </div>
+      </div>
+
+      <section class="rules">
+        <details>
+          <summary>玩法说明</summary>
+          <ul>
+            <li>两位玩家：粉方和蓝方；每方 1 架“情侣飞机”。</li>
+            <li>双方同起点：两方起飞位置相同（同一格）。</li>
+            <li>掷骰自动移动：无需点击棋子，立即按点数前进。</li>
+            <li>回字型路线：沿方形螺旋逐步缩进至中心终点。</li>
+            <li>任务格可见：爱心标识；每局随机位置。</li>
+            <li>落到任务格触发任务：只有骰子点数正好到达任务格子时才触发任务</li>
+            <li>任务完成奖励：前进1-6随机格子（可能触发新任务）</li>
+            <li>任务失败惩罚：倒退3格（可能触发新任务）</li>
+            <li>重叠规则：棋子重叠时，对方棋子被踢回开始点</li>
+            <li>终点规则：到达终点后多余的步数会后退</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+  </html>
